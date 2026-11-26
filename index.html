@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Python Academy</title>
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#1cb0f6" />
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef2f7;
+    --text: #16202a;
+    --muted: #5c6b7a;
+    --border: #d9e2ec;
+    --green: #58cc02;
+    --green-dark: #439e00;
+    --blue: #1cb0f6;
+    --blue-dark: #148bc4;
+    --red: #ff4b4b;
+    --red-dark: #cc2e2e;
+    --yellow: #ffc800;
+    --yellow-dark: #cca000;
+    --gray: #b8c2cc;
+    --gray-dark: #8c96a0;
+    --code-bg: #111827;
+    --code-text: #e5e7eb;
+    --shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    --radius: 18px;
+  }
+
+  body.dark {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273549;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+
+  .app {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px 16px 64px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    cursor: pointer;
+  }
+
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--green), var(--blue));
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.1rem;
+  }
+
+  .stats-pill-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    gap: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 3px;
+    border-radius: 999px;
+    flex-wrap: wrap;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-weight: 800;
+    font-size: 0.76rem;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .lang-btn.active {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .lang-grid {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .muted { color: var(--muted); }
+
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #fff;
+  }
+
+  .btn:active { transform: translateY(3px); }
+  .btn-green { background: var(--green); box-shadow: 0 4px 0 var(--green-dark); }
+  .btn-blue { background: var(--blue); box-shadow: 0 4px 0 var(--blue-dark); }
+  .btn-yellow { background: var(--yellow); color: #1e293b; box-shadow: 0 4px 0 var(--yellow-dark); }
+  .btn-red { background: var(--red); box-shadow: 0 4px 0 var(--red-dark); }
+  .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost.selected-lang { border-color: var(--blue); background: rgba(28, 176, 246, 0.18); }
+  .btn-sm { padding: 8px 12px; font-size: 0.86rem; border-radius: 11px; }
+
+  .menu-grid {
+    display: grid;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .menu-btn {
+    width: 100%;
+    justify-content: space-between;
+    padding: 16px 20px;
+    font-size: 1.08rem;
+  }
+
+  .course-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 16px;
+    border-radius: 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+
+  .course-item.locked { opacity: 0.68; }
+
+  .snake-map {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 8px;
+  }
+
+  .snake-row { width: 100%; max-width: 420px; display: flex; justify-content: center; }
+  .snake-row.left { justify-content: flex-start; padding-left: 14%; }
+  .snake-row.center { justify-content: center; }
+  .snake-row.right { justify-content: flex-end; padding-right: 14%; }
+
+  .node-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    max-width: 170px;
+    text-align: center;
+  }
+
+  .node-btn {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.45);
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #fff;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .node-green { background: var(--green); box-shadow: 0 6px 0 var(--green-dark); }
+  .node-red { background: var(--red); box-shadow: 0 6px 0 var(--red-dark); }
+  .node-yellow { background: var(--yellow); color: #1e293b; box-shadow: 0 6px 0 var(--yellow-dark); }
+  .node-gray { background: var(--gray); box-shadow: 0 6px 0 var(--gray-dark); }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab-btn {
+    flex: 1;
+    min-width: 105px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue-dark); }
+
+  .example-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 13px;
+    border-radius: 12px;
+    overflow-x: auto;
+    font-family: monospace;
+    margin: 8px 0;
+  }
+
+  .output-box {
+    background: #091e16;
+    color: #6ee7b7;
+    border-left: 4px solid var(--green);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-family: monospace;
+    margin: 10px 0;
+    white-space: pre-wrap;
+    min-height: 54px;
+  }
+
+  .output-box.error {
+    background: #240c10;
+    color: #fca5a5;
+    border-left-color: var(--red);
+  }
+
+  textarea.code-input, input.code-input {
+    width: 100%;
+    background: var(--code-bg);
+    color: #f8fafc;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    font-family: monospace;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .feedback {
+    margin-top: 12px;
+    padding: 13px;
+    border-radius: 14px;
+    font-weight: 600;
+  }
+  .feedback.ok { background: rgba(88, 204, 2, 0.16); border: 1px solid var(--green); }
+  .feedback.err { background: rgba(255, 75, 75, 0.16); border: 1px solid var(--red); }
+  .feedback.hint { background: rgba(255, 200, 0, 0.18); border: 1px solid var(--yellow-dark); }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+  .option-btn.selected { border-color: var(--blue); background: rgba(28, 176, 246, 0.18); }
+
+  .badge-card {
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .badge-card.unlocked { border-color: var(--green); }
+
+  .donate-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    font-family: monospace;
+    font-size: 0.96rem;
+    margin: 10px 0;
+    word-break: break-word;
+  }
+
+  .qr-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 10px 0 14px;
+    text-align: center;
+  }
+
+  .qr-box {
+    width: 210px;
+    height: 210px;
+    max-width: 100%;
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+  }
+
+  .qr-box svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    shape-rendering: crispEdges;
+  }
+</style>
+<script>
+window.addEventListener("error", function (e) {
+  var view = document.getElementById("view");
+  if (view) {
+    view.innerHTML = '<div class="card"><h3>Error</h3><p class="muted">' +
+      String(e.message || e) + (e.lineno ? ' (' + e.lineno + ')' : '') +
+      '</p></div>';
+  }
+});
+</script>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand" onclick="goHome()">
+      <div class="brand-badge">Py</div>
+      <span>Python Academy</span>
+    </div>
+    <div class="stats-pill-group">
+      <div class="lang-switch" aria-label="Language">
+        <button type="button" class="lang-btn" id="lang_ru" onclick="setLang('ru')">RU</button>
+        <button type="button" class="lang-btn" id="lang_ky" onclick="setLang('ky')">KG</button>
+        <button type="button" class="lang-btn" id="lang_en" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" id="lang_uz_cy" onclick="setLang('uz_cy')">ЎЗБ</button>
+        <button type="button" class="lang-btn" id="lang_uz_la" onclick="setLang('uz_la')">UZ</button>
+      </div>
+      <span id="topbarStats" class="stats-pill-group"></span>
+    </div>
+  </div>
+  <div id="view"></div>
+</div>
+
+<script>
+const STORAGE_KEY = "python_academy_state_v1";
+const VALID_LANGS = ["ru", "ky", "en", "uz_cy", "uz_la"];
+
+const DONATE_DETAILS = {
+  qrLabel: "ELQR Simbank *1448",
+  qrPayload: "ELQR Simbank *1448",
+  note: "Перевод от души по QR-коду (ELQR Simbank *1448) — без рекламы и подписок. Для отправки перевода нужен интернет."
+};
+
+const DEFAULT_STATE = {
+  xp: 0,
+  theme: "light",
+  lang: "ru",
+  unlockedCourses: [1],
+  completedLessons: {},
+  examStatus: {},
+  examScores: {},
+  achievements: []
+};
+
+function cloneDefault() {
+  return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return cloneDefault();
+    const p = JSON.parse(raw);
+    const validLang = VALID_LANGS.indexOf(p.lang) !== -1 ? p.lang : "ru";
+    return {
+      ...cloneDefault(),
+      ...p,
+      lang: validLang,
+      unlockedCourses: Array.isArray(p.unlockedCourses) && p.unlockedCourses.length ? p.unlockedCourses : [1],
+      completedLessons: p.completedLessons || {},
+      examStatus: p.examStatus || {},
+      examScores: p.examScores || {},
+      achievements: Array.isArray(p.achievements) ? p.achievements : []
+    };
+  } catch (e) {
+    return cloneDefault();
+  }
+}
+
+let state = loadState();
+
+const InlineQR = (function() {
+  const EXP = new Array(256);
+  const LOG = new Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    EXP[i] = x;
+    LOG[x] = i;
+    x <<= 1;
+    if (x & 0x100) x ^= 0x11d;
+  }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+  function gfMul(a, b) {
+    if (a === 0 || b === 0) return 0;
+    return EXP[(LOG[a] + LOG[b]) % 255];
+  }
+
+  function polyMul(p, q) {
+    const res = new Array(p.length + q.length - 1).fill(0);
+    for (let i = 0; i < p.length; i++) {
+      for (let j = 0; j < q.length; j++) {
+        res[i + j] ^= gfMul(p[i], q[j]);
+      }
+    }
+    return res;
+  }
+
+  function rsGenerator(ecLen) {
+    let poly = [1];
+    for (let i = 0; i < ecLen; i++) {
+      poly = polyMul(poly, [1, EXP[i]]);
+    }
+    return poly;
+  }
+
+  function rsRemainder(data, ecLen) {
+    const gen = rsGenerator(ecLen);
+    const rem = data.slice().concat(new Array(ecLen).fill(0));
+    for (let i = 0; i < data.length; i++) {
+      const factor = rem[i];
+      if (factor !== 0) {
+        for (let j = 0; j < gen.length; j++) {
+          rem[i + j] ^= gfMul(gen[j], factor);
+        }
+      }
+    }
+    return rem.slice(data.length);
+  }
+
+  function toUtf8Bytes(str) {
+    const bytes = [];
+    for (let i = 0; i < str.length; i++) {
+      let c = str.charCodeAt(i);
+      if (c < 0x80) bytes.push(c);
+      else if (c < 0x800) {
+        bytes.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+      } else {
+        if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+          const next = str.charCodeAt(++i);
+          c = 0x10000 + ((c - 0xd800) << 10) + (next - 0xdc00);
+          bytes.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 0x3f), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+        } else {
+          bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+        }
+      }
+    }
+    return bytes;
+  }
+
+  const FORMAT_BITS_L = [
+    0x77c4, 0x72f3, 0x7daa, 0x789d, 0x662f, 0x6318, 0x6c41, 0x6976,
+    0x5412, 0x5125, 0x5e7c, 0x5b4b, 0x45f9, 0x40ce, 0x4f97, 0x4aa0,
+    0x355f, 0x3068, 0x3f31, 0x3a06, 0x24b4, 0x2183, 0x2eda, 0x2bed,
+    0x1689, 0x13be, 0x1ce7, 0x19d0, 0x0762, 0x0255, 0x0d0c, 0x083b
+  ];
+
+  function createMatrix(text) {
+    const size = 25;
+    const dataCapacity = 34;
+    const ecLen = 10;
+    const rawBytes = toUtf8Bytes(String(text || "")).slice(0, 32);
+
+    const bits = [];
+    function pushBits(val, len) {
+      for (let b = len - 1; b >= 0; b--) bits.push((val >> b) & 1);
+    }
+
+    pushBits(0b0100, 4);
+    pushBits(rawBytes.length, 8);
+    for (let i = 0; i < rawBytes.length; i++) pushBits(rawBytes[i], 8);
+
+    const maxBits = dataCapacity * 8;
+    const termLen = Math.min(4, Math.max(0, maxBits - bits.length));
+    pushBits(0, termLen);
+    while (bits.length % 8 !== 0 && bits.length < maxBits) bits.push(0);
+
+    const dataCodewords = [];
+    for (let i = 0; i < bits.length && dataCodewords.length < dataCapacity; i += 8) {
+      let cw = 0;
+      for (let k = 0; k < 8; k++) cw = (cw << 1) | (bits[i + k] || 0);
+      dataCodewords.push(cw);
+    }
+    const padBytes = [0xec, 0x11];
+    let pIdx = 0;
+    while (dataCodewords.length < dataCapacity) {
+      dataCodewords.push(padBytes[pIdx % 2]);
+      pIdx++;
+    }
+
+    const ecCodewords = rsRemainder(dataCodewords, ecLen);
+    const finalCodewords = dataCodewords.concat(ecCodewords);
+    const stream = [];
+    for (let i = 0; i < finalCodewords.length; i++) {
+      for (let b = 7; b >= 0; b--) stream.push((finalCodewords[i] >> b) & 1);
+    }
+
+    const mat = Array.from({ length: size }, function() { return new Array(size).fill(null); });
+    const isFunc = Array.from({ length: size }, function() { return new Array(size).fill(false); });
+
+    function setModule(r, c, val, fixed) {
+      if (r < 0 || r >= size || c < 0 || c >= size) return;
+      mat[r][c] = val ? 1 : 0;
+      if (fixed) isFunc[r][c] = true;
+    }
+
+    function drawFinder(r0, c0) {
+      for (let r = -1; r <= 7; r++) {
+        for (let c = -1; c <= 7; c++) {
+          const rr = r0 + r;
+          const cc = c0 + c;
+          if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+          const onEdge = r === 0 || r === 6 || c === 0 || c === 6;
+          const inCore = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+          setModule(rr, cc, (onEdge || inCore) ? 1 : 0, true);
+        }
+      }
+    }
+
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    for (let r = -2; r <= 2; r++) {
+      for (let c = -2; c <= 2; c++) {
+        const dist = Math.max(Math.abs(r), Math.abs(c));
+        setModule(18 + r, 18 + c, (dist === 2 || dist === 0) ? 1 : 0, true);
+      }
+    }
+
+    for (let i = 8; i < size - 8; i++) {
+      setModule(6, i, i % 2 === 0 ? 1 : 0, true);
+      setModule(i, 6, i % 2 === 0 ? 1 : 0, true);
+    }
+    setModule(size - 8, 8, 1, true);
+
+    for (let i = 0; i < 9; i++) {
+      if (i !== 6) {
+        isFunc[8][i] = true;
+        isFunc[i][8] = true;
+      }
+    }
+    for (let i = 0; i < 8; i++) {
+      isFunc[8][size - 1 - i] = true;
+      isFunc[size - 1 - i][8] = true;
+    }
+
+    let sIdx = 0;
+    let upward = true;
+    for (let col = size - 1; col >= 1; col -= 2) {
+      if (col === 6) col = 5;
+      for (let step = 0; step < size; step++) {
+        const row = upward ? (size - 1 - step) : step;
+        for (let dc = 0; dc >= -1; dc--) {
+          const c = col + dc;
+          if (!isFunc[row][c]) {
+            const bit = sIdx < stream.length ? stream[sIdx++] : 0;
+            mat[row][c] = bit;
+          }
+        }
+      }
+      upward = !upward;
+    }
+
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        if (!isFunc[r][c] && ((r + c) % 2 === 0)) {
+          mat[r][c] ^= 1;
+        }
+      }
+    }
+
+    const fmt = FORMAT_BITS_L[0];
+    const fmtBits = [];
+    for (let b = 14; b >= 0; b--) fmtBits.push((fmt >> b) & 1);
+
+    const coords1 = [
+      [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+      [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+    ];
+    for (let i = 0; i < 15; i++) {
+      mat[coords1[i][0]][coords1[i][1]] = fmtBits[i];
+    }
+    const coords2 = [
+      [size - 1, 8], [size - 2, 8], [size - 3, 8], [size - 4, 8], [size - 5, 8], [size - 6, 8], [size - 7, 8],
+      [8, size - 8], [8, size - 7], [8, size - 6], [8, size - 5], [8, size - 4], [8, size - 3], [8, size - 2], [8, size - 1]
+    ];
+    for (let i = 0; i < 15; i++) {
+      mat[coords2[i][0]][coords2[i][1]] = fmtBits[i];
+    }
+
+    return mat;
+  }
+
+  function toSvg(text) {
+    const mat = createMatrix(text);
+    const n = mat.length;
+    const quiet = 2;
+    const total = n + quiet * 2;
+    const rects = [];
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (mat[r][c]) {
+          rects.push('<rect x="' + (c + quiet) + '" y="' + (r + quiet) + '" width="1" height="1" fill="#111827"/>');
+        }
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" role="img" aria-label="QR">' +
+      '<rect width="' + total + '" height="' + total + '" fill="#ffffff"/>' +
+      rects.join("") +
+      '</svg>';
+  }
+
+  return { toSvg: toSvg };
+})();
+
+const I18N = {
+  ru: {
+    dark: "🌙 Тёмная", light: "☀️ Светлая", darkShort: "Тёмная", lightShort: "Светлая",
+    lessonsPill: "Уроков", examsPill: "Экзаменов", homeTitle: "Главное меню",
+    homeSub: "Уроки, практика и экзамены работают без интернета и рекламы. Python IDE и отправка перевода — при наличии интернета.",
+    playBtn: "▶ PLAY — Курсы и карта (офлайн)", coursesBadge: "10 курсов",
+    ideBtn: "💻 Python IDE — Python 3 (нужен интернет)", ideBadge: "Pyodide",
+    donateBtn: "💛 Поддержать от души (QR • интернет)", donateBadge: "0 ₽ реклама",
+    settingsBtn: "⚙ Настройки — Язык, тема и данные",
+    profBtn: "🎓 Профессия — Путь разработчика (офлайн)", profBadge: "Roadmap",
+    achBtn: "🏆 Достижения — Награды и XP (офлайн)",
+    backMenu: "← В меню", backCourses: "← Все курсы", backMap: "← На карту",
+    coursesTitle: "10 курсов Python", coursesSub: "Работает офлайн. Сдайте экзамен на 90%+ для открытия следующего курса.",
+    lockedMsg: "Сдайте предыдущий экзамен на 90% и выше, чтобы открыть этот курс.",
+    lockedShort: "🔒 Закрыт", passedShort: "✅ Сдан", lessonCountShort: "Уроков",
+    mapLegend: "🟢 Пройдено • 🔴 Доступно • 🟡 Порог 90% не достигнут • ⚪ Закрыто",
+    examNode: "Экзамен (90%+)", tabTheory: "1. УРОК", tabExamples: "2. ПРИМЕРЫ", tabPractice: "3. ПРАКТИКА",
+    toExamples: "К примерам →", toPractice: "К практике →", checkCode: "Проверить код", fillSample: "Подставить пример",
+    taskLabel: "Задание:", hintLabel: "Подсказка:", correctMsg: "✅ Отлично! (+25 XP)", returnMap: "Вернуться на карту",
+    examTitle: "Экзамен", examSub: "10 заданий. Проходной балл: 90%. Работает офлайн.",
+    finishExam: "Завершить экзамен", resultLabel: "Результат:",
+    examPassedMsg: "Экзамен сдан! Следующий курс открыт (+50 XP).",
+    examRetryMsg: "Нужно минимум 90%. Повторите материал и попробуйте снова.",
+    questionWord: "Вопрос", taskWord: "Задание", rightWord: "✅ Верно", wrongWord: "❌ Неверно",
+    ideTitle: "Python IDE — Настоящий Python 3",
+    ideSub: "Для запуска движка Python 3 (Pyodide) нужен интернет. Уроки и практика работают офлайн.",
+    runPy: "▶ Запустить Python", clearBtn: "Очистить",
+    ideReady: "Нажмите «▶ Запустить Python» (требуется интернет).", ideCleared: "Очищено.",
+    ideLoading: "⏳ Загружается Python 3 (нужен интернет)...", ideRunning: "Выполнение...",
+    ideNoOut: "(Выполнено без вывода)", ideOffline: "❌ Нет подключения к интернету. Подключите сеть для запуска Python IDE.",
+    presetLoop: "Цикл и if/else", presetFunc: "Функция def", presetDict: "Словарь dict", presetInput: "Ввод input()",
+    projCalc: "Проект: Калькулятор", projGuess: "Проект: Угадай число", projEven: "Проект: Чётные/нечётные",
+    donateTitle: "Поддержать автора от души (QR-код)",
+    donateText: "Приложение бесплатно и без рекламы. Если уроки помогают тебе учиться — отсканируй QR-код, когда есть интернет.",
+    donateAmountsTitle: "Пример суммы от души:", donateReqTitle: "QR-код для перевода (вместо номера карты):",
+    copyBtn: "Скопировать подпись QR", copiedMsg: "✅ Скопировано!",
+    donateOfflineWarn: "⚠️ Сейчас нет интернета: отправить перевод получится после подключения к сети.",
+    donateOnlineInfo: "🌐 Интернет подключён: отсканируйте QR-код в банковском приложении.",
+    settingsTitle: "Настройки", currentTheme: "Текущая тема:", toggleTheme: "Переключить тему",
+    currentLang: "Язык интерфейса:", resetProgress: "Сбросить прогресс", backupTitle: "Экспорт и импорт прогресса",
+    exportBtn: "Экспортировать JSON", importBtn: "Импортировать JSON",
+    backupOk: "✅ Прогресс импортирован и сохранён.", backupErr: "❌ Некорректный JSON прогресса.",
+    profTitle: "Профессия: Python-разработчик",
+    stage1: "Этап 1 (Курсы 1–3): Основы, переменные, типы данных и математика.",
+    stage2: "Этап 2 (Курсы 4–6): Условия, циклы, строки и списки.",
+    stage3: "Этап 3 (Курсы 7–8): Функции, словари, кортежи и множества.",
+    stage4: "Этап 4 (Курсы 9–10): Ошибки, модули, ООП и реальные проекты.",
+    achTitle: "Достижения", achOpened: "Открыто"
+  },
+  ky: {
+    dark: "🌙 Караңгы", light: "☀️ Жарык", darkShort: "Караңгы", lightShort: "Жарык",
+    lessonsPill: "Сабак", examsPill: "Экзамен", homeTitle: "Башкы меню",
+    homeSub: "Сабактар, практика жана экзамендер интернетсиз жана рекламасыз иштейт. Python IDE жана которуу — интернет болгондо.",
+    playBtn: "▶ PLAY — Курстар жана карта (офлайн)", coursesBadge: "10 курс",
+    ideBtn: "💻 Python IDE — Python 3 (интернет керек)", ideBadge: "Pyodide",
+    donateBtn: "💛 Чын жүрөктөн колдоо (QR • интернет)", donateBadge: "Рекламасыз",
+    settingsBtn: "⚙ Жөндөөлөр — Тил, тема жана маалымат",
+    profBtn: "🎓 Кесип — Программист жолу (офлайн)", profBadge: "Roadmap",
+    achBtn: "🏆 Жетишкендиктер — Сыйлык жана XP (офлайн)",
+    backMenu: "← Менюга", backCourses: "← Бардык курстар", backMap: "← Картага",
+    coursesTitle: "10 Python курсу", coursesSub: "Офлайн иштейт. Кийинки курсту ачуу үчүн экзаменди 90%+ тапшырыңыз.",
+    lockedMsg: "Бул курсту ачуу үчүн мурунку экзаменди 90%+ тапшырыңыз.",
+    lockedShort: "🔒 Жабык", passedShort: "✅ Тапшырылды", lessonCountShort: "Сабак",
+    mapLegend: "🟢 Бүткөн • 🔴 Ачык • 🟡 90% жеткен жок • ⚪ Жабык",
+    examNode: "Экзамен (90%+)", tabTheory: "1. САБАК", tabExamples: "2. МИСАЛДАР", tabPractice: "3. ПРАКТИКА",
+    toExamples: "Мисалдарга →", toPractice: "Практикага →", checkCode: "Кодду текшерүү", fillSample: "Мисалды коюу",
+    taskLabel: "Тапшырма:", hintLabel: "Кеңеш:", correctMsg: "✅ Эң сонун! (+25 XP)", returnMap: "Картага кайтуу",
+    examTitle: "Экзамен", examSub: "10 тапшырма. Өтүү чеги: 90%. Офлайн иштейт.",
+    finishExam: "Экзаменди бүтүрүү", resultLabel: "Жыйынтык:",
+    examPassedMsg: "Экзамен тапшырылды! Кийинки курс ачылды (+50 XP).",
+    examRetryMsg: "Кеминде 90% керек. Материалды кайталап, кайра тапшырыңыз.",
+    questionWord: "Суроо", taskWord: "Тапшырма", rightWord: "✅ Туура", wrongWord: "❌ Туура эмес",
+    ideTitle: "Python IDE — Чыныгы Python 3",
+    ideSub: "Python 3 (Pyodide) иштеши үчүн интернет керек. Сабактар офлайн иштейт.",
+    runPy: "▶ Python иштетүү", clearBtn: "Тазалоо",
+    ideReady: "«▶ Python иштетүү» баскычын басыңыз (интернет керек).", ideCleared: "Тазаланды.",
+    ideLoading: "⏳ Python 3 жүктөлүүдө (интернет керек)...", ideRunning: "Аткарылууда...",
+    ideNoOut: "(Чыгаруусуз аткарылды)", ideOffline: "❌ Интернет жок. Python IDE иштетүү үчүн тармакка кошулуңуз.",
+    presetLoop: "Цикл жана if/else", presetFunc: "Функция def", presetDict: "Сөздүк dict", presetInput: "Киргизүү input()",
+    projCalc: "Долбоор: Калькулятор", projGuess: "Долбоор: Сан тап", projEven: "Долбоор: Жуп/так сандар",
+    donateTitle: "Авторду чын жүрөктөн колдоо (QR-код)",
+    donateText: "Тиркеме акысыз жана рекламасыз. Сабактар жардам берип жатса, интернет болгондо QR-кодду сканерлеп колдоо көрсөтсөңүз болот.",
+    donateAmountsTitle: "Болжолдуу сумма:", donateReqTitle: "Которуу үчүн QR-код (карта номеринин ордуна):",
+    copyBtn: "QR жазуусун көчүрүү", copiedMsg: "✅ Көчүрүлдү!",
+    donateOfflineWarn: "⚠️ Азыр интернет жок: которуу интернет кошулганда жөнөтүлөт.",
+    donateOnlineInfo: "🌐 Интернет бар: банк колдонмосунан QR-кодду сканерлеңиз.",
+    settingsTitle: "Жөндөөлөр", currentTheme: "Учурдагы тема:", toggleTheme: "Теманы алмаштыруу",
+    currentLang: "Интерфейс тили:", resetProgress: "Прогрессти тазалоо", backupTitle: "Прогрессти экспорттоо жана импорттоо",
+    exportBtn: "JSON экспорттоо", importBtn: "JSON импорттоо",
+    backupOk: "✅ Прогресс импорттолду жана сакталды.", backupErr: "❌ Туура эмес JSON прогресс.",
+    profTitle: "Кесип: Python-разработчик",
+    stage1: "1-этап (1–3 курстар): Негиздер, өзгөрмөлөр, маалымат түрлөрү жана математика.",
+    stage2: "2-этап (4–6 курстар): Шарттар, циклдер, саптар жана тизмелер.",
+    stage3: "3-этап (7–8 курстар): Функциялар, сөздүктөр, кортеждер жана көптүктөр.",
+    stage4: "4-этап (9–10 курстар): Каталар, модулдар, ООП жана долбоорлор.",
+    achTitle: "Жетишкендиктер", achOpened: "Ачылды"
+  },
+  en: {
+    dark: "🌙 Dark", light: "☀️ Light", darkShort: "Dark", lightShort: "Light",
+    lessonsPill: "Lessons", examsPill: "Exams", homeTitle: "Main Menu",
+    homeSub: "Lessons, practice, and exams work offline with zero ads. Python IDE and transfers require internet.",
+    playBtn: "▶ PLAY — Courses & Map (offline)", coursesBadge: "10 courses",
+    ideBtn: "💻 Python IDE — Python 3 (online)", ideBadge: "Pyodide",
+    donateBtn: "💛 Support / Donate (QR • online)", donateBadge: "Ad-free",
+    settingsBtn: "⚙ Settings — Language, Theme & Data",
+    profBtn: "🎓 Career — Developer Path (offline)", profBadge: "Roadmap",
+    achBtn: "🏆 Achievements — Badges & XP (offline)",
+    backMenu: "← Menu", backCourses: "← All Courses", backMap: "← Map",
+    coursesTitle: "10 Python Courses", coursesSub: "Works offline. Pass the exam with 90%+ to unlock the next course.",
+    lockedMsg: "Pass the previous exam with 90%+ to unlock this course.",
+    lockedShort: "🔒 Locked", passedShort: "✅ Passed", lessonCountShort: "Lessons",
+    mapLegend: "🟢 Done • 🔴 Available • 🟡 Under 90% • ⚪ Locked",
+    examNode: "Exam (90%+)", tabTheory: "1. LESSON", tabExamples: "2. EXAMPLES", tabPractice: "3. PRACTICE",
+    toExamples: "To Examples →", toPractice: "To Practice →", checkCode: "Check Code", fillSample: "Insert Sample",
+    taskLabel: "Task:", hintLabel: "Hint:", correctMsg: "✅ Great job! (+25 XP)", returnMap: "Back to Map",
+    examTitle: "Exam", examSub: "10 tasks. Passing score: 90%. Works offline.",
+    finishExam: "Submit Exam", resultLabel: "Score:",
+    examPassedMsg: "Exam passed! Next course unlocked (+50 XP).",
+    examRetryMsg: "At least 90% required. Review the course and try again.",
+    questionWord: "Question", taskWord: "Task", rightWord: "✅ Correct", wrongWord: "❌ Incorrect",
+    ideTitle: "Python IDE — Real Python 3",
+    ideSub: "Python 3 (Pyodide) requires internet access. Lessons and practice work offline.",
+    runPy: "▶ Run Python", clearBtn: "Clear",
+    ideReady: "Click «▶ Run Python» (requires internet).", ideCleared: "Cleared.",
+    ideLoading: "⏳ Loading Python 3 (internet required)...", ideRunning: "Running...",
+    ideNoOut: "(Completed with no output)", ideOffline: "❌ No internet connection. Connect to the internet to run Python IDE.",
+    presetLoop: "Loop & if/else", presetFunc: "Function def", presetDict: "Dict", presetInput: "Input input()",
+    projCalc: "Project: Calculator", projGuess: "Project: Guess Number", projEven: "Project: Even/Odd",
+    donateTitle: "Support the Project (QR Code)",
+    donateText: "This app is free and ad-free. If it helps you learn, scan the QR code when online.",
+    donateAmountsTitle: "Suggested amounts:", donateReqTitle: "Transfer QR code (instead of card number):",
+    copyBtn: "Copy QR label", copiedMsg: "✅ Copied!",
+    donateOfflineWarn: "⚠️ Offline right now: transfers require an internet connection.",
+    donateOnlineInfo: "🌐 Online: scan the QR code in your banking app.",
+    settingsTitle: "Settings", currentTheme: "Theme:", toggleTheme: "Toggle Theme",
+    currentLang: "Language:", resetProgress: "Reset Progress", backupTitle: "Export & Import Progress",
+    exportBtn: "Export JSON", importBtn: "Import JSON",
+    backupOk: "✅ Progress imported and saved.", backupErr: "❌ Invalid progress JSON.",
+    profTitle: "Career: Python Developer",
+    stage1: "Stage 1 (Courses 1–3): Basics, variables, types, and math.",
+    stage2: "Stage 2 (Courses 4–6): Conditions, loops, strings, and lists.",
+    stage3: "Stage 3 (Courses 7–8): Functions, dicts, tuples, and sets.",
+    stage4: "Stage 4 (Courses 9–10): Errors, modules, OOP, and projects.",
+    achTitle: "Achievements", achOpened: "Unlocked"
+  },
+  uz_cy: {
+    dark: "🌙 Тунги", light: "☀️ Кундузги", darkShort: "Тунги", lightShort: "Кундузги",
+    lessonsPill: "Дарс", examsPill: "Имтиҳон", homeTitle: "Бош меню",
+    homeSub: "Дарслар, амалиёт ва имтиҳонлар интернетсиз ва рекламасиз ишлайди. Python IDE ва ўтказма — интернет борда.",
+    playBtn: "▶ PLAY — Курслар ва харита (офлайн)", coursesBadge: "10 курс",
+    ideBtn: "💻 Python IDE — Python 3 (интернет керак)", ideBadge: "Pyodide",
+    donateBtn: "💛 Чин қалбдан қўллаш (QR • интернет)", donateBadge: "Рекламасиз",
+    settingsBtn: "⚙ Созламалар — Тил, мавзу ва маълумот",
+    profBtn: "🎓 Касб — Дастурчи йўли (офлайн)", profBadge: "Roadmap",
+    achBtn: "🏆 Ютуқлар — Мукофот ва XP (офлайн)",
+    backMenu: "← Менюга", backCourses: "← Барча курслар", backMap: "← Харитага",
+    coursesTitle: "10 та Python курси", coursesSub: "Офлайн ишлайди. Кейинги курсни очиш учун имтиҳонни 90%+ топширинг.",
+    lockedMsg: "Ушбу курсни очиш учун олдинги имтиҳонни 90%+ топширинг.",
+    lockedShort: "🔒 Ёпиқ", passedShort: "✅ Топширилди", lessonCountShort: "Дарс",
+    mapLegend: "🟢 Бажарилди • 🔴 Очиқ • 🟡 90% етмади • ⚪ Ёпиқ",
+    examNode: "Имтиҳон (90%+)", tabTheory: "1. ДАРС", tabExamples: "2. МИСОЛЛАР", tabPractice: "3. АМАЛИЁТ",
+    toExamples: "Мисолларга →", toPractice: "Амалиётга →", checkCode: "Кодди текшириш", fillSample: "Мисол қўйиш",
+    taskLabel: "Вазифа:", hintLabel: "Ишора:", correctMsg: "✅ Баракалла! (+25 XP)", returnMap: "Харитага қайтиш",
+    examTitle: "Имтиҳон", examSub: "10 та вазифа. Ўтиш бали: 90%. Офлайн ишлайди.",
+    finishExam: "Имтиҳонни якунлаш", resultLabel: "Натижа:",
+    examPassedMsg: "Имтиҳон топширилди! Кейинги курс очилди (+50 XP).",
+    examRetryMsg: "Камида 90% керак. Материални такрорлаб, яна уриниб кўринг.",
+    questionWord: "Савол", taskWord: "Вазифа", rightWord: "✅ Тўғри", wrongWord: "❌ Нотўғри",
+    ideTitle: "Python IDE — Ҳақиқий Python 3",
+    ideSub: "Python 3 (Pyodide) ишлаши учун интернет керак. Дарслар офлайн ишлайди.",
+    runPy: "▶ Python ишга тушириш", clearBtn: "Тозалаш",
+    ideReady: "«▶ Python ишга тушириш» тугмасини босинг (интернет керак).", ideCleared: "Тозаланди.",
+    ideLoading: "⏳ Python 3 юкланмоқда (интернет керак)...", ideRunning: "Бажарилмоқда...",
+    ideNoOut: "(Чиқаришсиз бажарилди)", ideOffline: "❌ Интернет йўқ. Python IDE ишлатиш учун тармоққа уланинг.",
+    presetLoop: "Цикл ва if/else", presetFunc: "Функция def", presetDict: "Луғат dict", presetInput: "Киритиш input()",
+    projCalc: "Лойиҳа: Калькулятор", projGuess: "Лойиҳа: Сон топ", projEven: "Лойиҳа: Жуфт/тоқ сонлар",
+    donateTitle: "Муаллифни чин қалбдан қўллаш (QR-код)",
+    donateText: "Илова бепул ва рекламасиз. Дарслар ёрдам бераётган бўлса, интернет борда QR-кодни сканерлаб қўллаб-қувватлашингиз мумкин.",
+    donateAmountsTitle: "Тахминий сумма:", donateReqTitle: "Ўтказма учун QR-код (карта рақами ўрнига):",
+    copyBtn: "QR ёзувини нусхалаш", copiedMsg: "✅ Нусхаланди!",
+    donateOfflineWarn: "⚠️ Ҳозир интернет йўқ: ўтказма интернет уланганда юборилади.",
+    donateOnlineInfo: "🌐 Интернет бор: банк иловасида QR-кодни сканерланг.",
+    settingsTitle: "Созламалар", currentTheme: "Жорий мавзу:", toggleTheme: "Мавзуни алмаштириш",
+    currentLang: "Интерфейс тили:", resetProgress: "Прогрессни тозалаш", backupTitle: "Прогрессни экспорт ва импорт қилиш",
+    exportBtn: "JSON экспорт", importBtn: "JSON импорт",
+    backupOk: "✅ Прогресс импорт қилинди ва сақланди.", backupErr: "❌ Нотўғри JSON прогресс.",
+    profTitle: "Касб: Python-дастурчи",
+    stage1: "1-босқич (1–3 курслар): Асослар, ўзгарувчилар, маълумот турлари ва математика.",
+    stage2: "2-босқич (4–6 курслар): Шартлар, цикллар, сатрлар ва рўйхатлар.",
+    stage3: "3-босқич (7–8 курслар): Функциялар, луғатлар, кортежлар ва тўпламлар.",
+    stage4: "4-босқич (9–10 курслар): Хатолар, модуллар, ООП ва лойиҳалар.",
+    achTitle: "Ютуқлар", achOpened: "Очилди"
+  },
+  uz_la: {
+    dark: "🌙 Tungi", light: "☀️ Kunduzgi", darkShort: "Tungi", lightShort: "Kunduzgi",
+    lessonsPill: "Dars", examsPill: "Imtihon", homeTitle: "Bosh menyu",
+    homeSub: "Darslar, amaliyot va imtihonlar internetsiz va reklamasiz ishlaydi. Python IDE va o'tkazma — internet borganda.",
+    playBtn: "▶ PLAY — Kurslar va xarita (oflayn)", coursesBadge: "10 kurs",
+    ideBtn: "💻 Python IDE — Python 3 (internet kerak)", ideBadge: "Pyodide",
+    donateBtn: "💛 Chin qalbdan qo'llash (QR • internet)", donateBadge: "Reklamasiz",
+    settingsBtn: "⚙ Sozlamalar — Til, mavzu va ma'lumot",
+    profBtn: "🎓 Kasb — Dasturchi yo'li (oflayn)", profBadge: "Roadmap",
+    achBtn: "🏆 Yutuqlar — Mukofot va XP (oflayn)",
+    backMenu: "← Menyuga", backCourses: "← Barcha kurslar", backMap: "← Xaritaga",
+    coursesTitle: "10 ta Python kursi", coursesSub: "Oflayn ishlaydi. Keyingi kursni ochish uchun imtihonni 90%+ topshiring.",
+    lockedMsg: "Ushbu kursni ochish uchun oldingi imtihonni 90%+ topshiring.",
+    lockedShort: "🔒 Yopiq", passedShort: "✅ Topshirildi", lessonCountShort: "Dars",
+    mapLegend: "🟢 Bajarildi • 🔴 Ochiq • 🟡 90% yetmadi • ⚪ Yopiq",
+    examNode: "Imtihon (90%+)", tabTheory: "1. DARS", tabExamples: "2. MISOLLAR", tabPractice: "3. AMALIYOT",
+    toExamples: "Misollarga →", toPractice: "Amaliyotga →", checkCode: "Kodni tekshirish", fillSample: "Misol qo'yish",
+    taskLabel: "Vazifa:", hintLabel: "Ishora:", correctMsg: "✅ Barakalla! (+25 XP)", returnMap: "Xaritaga qaytish",
+    examTitle: "Imtihon", examSub: "10 ta vazifa. O'tish bali: 90%. Oflayn ishlaydi.",
+    finishExam: "Imtihonni yakunlash", resultLabel: "Natija:",
+    examPassedMsg: "Imtihon topshirildi! Keyingi kurs ochildi (+50 XP).",
+    examRetryMsg: "Kamida 90% kerak. Materialni takrorlab, yana urinib ko'ring.",
+    questionWord: "Savol", taskWord: "Vazifa", rightWord: "✅ To'g'ri", wrongWord: "❌ Noto'g'ri",
+    ideTitle: "Python IDE — Haqiqiy Python 3",
+    ideSub: "Python 3 (Pyodide) ishlashi uchun internet kerak. Darslar oflayn ishlaydi.",
+    runPy: "▶ Python ishga tushirish", clearBtn: "Tozalash",
+    ideReady: "«▶ Python ishga tushirish» tugmasini bosing (internet kerak).", ideCleared: "Tozalandi.",
+    ideLoading: "⏳ Python 3 yuklanmoqda (internet kerak)...", ideRunning: "Bajarilmoqda...",
+    ideNoOut: "(Chiqarishsiz bajarildi)", ideOffline: "❌ Internet yo'q. Python IDE ishlatish uchun tarmoqqa ulaning.",
+    presetLoop: "Sikl va if/else", presetFunc: "Funksiya def", presetDict: "Lug'at dict", presetInput: "Kiritish input()",
+    projCalc: "Loyiha: Kalkulyator", projGuess: "Loyiha: Son top", projEven: "Loyiha: Juft/toq sonlar",
+    donateTitle: "Muallifni chin qalbdan qo'llash (QR-kod)",
+    donateText: "Ilova bepul va reklamasiz. Darslar yordam berayotgan bo'lsa, internet borganda QR-kodni skanerlab qo'llab-quvvatlashingiz mumkin.",
+    donateAmountsTitle: "Taxminiy summa:", donateReqTitle: "O'tkazma uchun QR-kod (karta raqami o'rniga):",
+    copyBtn: "QR yozuvini nusxalash", copiedMsg: "✅ Nusxalandi!",
+    donateOfflineWarn: "⚠️ Hozir internet yo'q: o'tkazma internet ulanganda yuboriladi.",
+    donateOnlineInfo: "🌐 Internet bor: bank ilovasida QR-kodni skanerlang.",
+    settingsTitle: "Sozlamalar", currentTheme: "Joriy mavzu:", toggleTheme: "Mavzuni almashtirish",
+    currentLang: "Interfeys tili:", resetProgress: "Progressni tozalash", backupTitle: "Progressni eksport va import qilish",
+    exportBtn: "JSON eksport", importBtn: "JSON import",
+    backupOk: "✅ Progress import qilindi va saqlandi.", backupErr: "❌ Noto'g'ri JSON progress.",
+    profTitle: "Kasb: Python-dasturchi",
+    stage1: "1-bosqich (1–3 kurslar): Asoslar, o'zgaruvchilar, ma'lumot turlari va matematika.",
+    stage2: "2-bosqich (4–6 kurslar): Shartlar, sikllar, satrlar va ro'yxatlar.",
+    stage3: "3-bosqich (7–8 kurslar): Funksiyalar, lug'atlar, kortejlar va to'plamlar.",
+    stage4: "4-bosqich (9–10 kurslar): Xatolar, modullar, OOP va loyihalar.",
+    achTitle: "Yutuqlar", achOpened: "Ochildi"
+  }
+};
+
+function t(key) {
+  const pack = I18N[state.lang] || I18N.ru;
+  return pack[key] || I18N.ru[key] || key;
+}
+
+function isOnline() {
+  return typeof navigator !== "undefined" ? navigator.onLine !== false : true;
+}
+
+function updateLangButtons() {
+  VALID_LANGS.forEach(function(code) {
+    const b = document.getElementById("lang_" + code);
+    if (b) b.classList.toggle("active", state.lang === code);
+  });
+  document.documentElement.lang = state.lang === "uz_cy" || state.lang === "uz_la" ? "uz" : state.lang;
+}
+
+function setLang(code) {
+  if (VALID_LANGS.indexOf(code) === -1) return;
+  state.lang = code;
+  saveState();
+  const view = document.getElementById("view");
+  if (view && view.querySelector("#resetLangMarker")) {
+    renderSettings();
+  } else if (view && view.querySelector("#donateMarker")) {
+    renderDonate();
+  } else {
+    renderHome();
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  checkAchievements();
+  applyTheme();
+  updateLangButtons();
+  renderTopbar();
+}
+
+function applyTheme() {
+  document.body.classList.toggle("dark", state.theme === "dark");
+}
+
+function addXP(pts) {
+  state.xp += pts;
+  saveState();
+}
+
+const COURSES = [
+  { id: 1, title: { ru: "Основы Python", ky: "Python негиздери", en: "Python Basics", uz_cy: "Python асослари", uz_la: "Python asoslari" }, desc: { ru: "print(), кавычки, скобки, числа, комментарии, регистр, ввод, переносы.", ky: "print(), тырмакчалар, кашаалар, сандар, комментарийлер, регистр, киргизүү.", en: "print(), quotes, parentheses, numbers, comments, case, input, newlines.", uz_cy: "print(), қўштирноқлар, қавслар, сонлар, изоҳлар, регистр, киритиш.", uz_la: "print(), qo'shtirnoqlar, qavslar, sonlar, izohlar, registr, kiritish." }, ans: "Салам", code: 'print("Салам")', out: "Салам", q: "print(2 + 3)", opts: ["5", "2 + 3", "23", "Error"] },
+  { id: 2, title: { ru: "Переменные и типы данных", ky: "Өзгөрмөлөр жана маалымат түрлөрү", en: "Variables & Data Types", uz_cy: "Ўзгарувчилар ва маълумот турлари", uz_la: "O'zgaruvchilar va ma'lumot turlari" }, desc: { ru: "Хранение данных, строки str, целые int, дробные float, bool, type().", ky: "Маалымат сактоо, str, int, float, bool жана type().", en: "Storing data, str, int, float, bool, and type().", uz_cy: "Маълумот сақлаш, str, int, float, bool ва type().", uz_la: "Ma'lumot saqlash, str, int, float, bool va type()." }, ans: "Ош", code: 'city = "Ош"\nprint(city)', out: "Ош", q: 'type("2026")', opts: ["str", "int", "float", "bool"] },
+  { id: 3, title: { ru: "Математика и операции", ky: "Математика жана амалдар", en: "Math & Operators", uz_cy: "Математика ва амаллар", uz_la: "Matematika va amallar" }, desc: { ru: "+, -, *, /, //, %, **, приоритет скобок, +=, round(), abs().", ky: "+, -, *, /, //, %, **, кашаалар, +=, round(), abs().", en: "+, -, *, /, //, %, **, precedence, +=, round(), abs().", uz_cy: "+, -, *, /, //, %, **, қавслар, +=, round(), abs().", uz_la: "+, -, *, /, //, %, **, qavslar, +=, round(), abs()." }, ans: "15", code: 'print(7 + 8)', out: "15", q: "print(10 // 3)", opts: ["3", "3.33", "1", "3.0"] },
+  { id: 4, title: { ru: "Условия", ky: "Шарттар", en: "Conditions", uz_cy: "Шартлар", uz_la: "Shartlar" }, desc: { ru: "Ветвление if, elif, else, сравнения и логика and, or, not.", ky: "if, elif, else бутактары, салыштыруу жана and, or, not.", en: "if, elif, else branching, comparisons, and and, or, not.", uz_cy: "if, elif, else тармоқлари, таққослаш ва and, or, not.", uz_la: "if, elif, else tarmoqlari, taqqoslash va and, or, not." }, ans: "Да", code: 'x = 10\nif x > 5:\n    print("Да")', out: "Да", q: "if / ??? / else", opts: ["elif", "else if", "then", "when"] },
+  { id: 5, title: { ru: "Циклы", ky: "Циклдер", en: "Loops", uz_cy: "Цикллар", uz_la: "Sikllar" }, desc: { ru: "Повторение действий с for, range(), while, break и continue.", ky: "for, range(), while, break жана continue менен кайталоо.", en: "Repeating actions with for, range(), while, break, and continue.", uz_cy: "for, range(), while, break ва continue билан такрорлаш.", uz_la: "for, range(), while, break va continue bilan takrorlash." }, ans: "3", code: 'for i in range(3, 4):\n    print(i)', out: "3", q: "Stop loop early", opts: ["break", "stop", "exit", "pass"] },
+  { id: 6, title: { ru: "Строки и списки", ky: "Саптар жана тизмелер", en: "Strings & Lists", uz_cy: "Сатрлар ва рўйхатлар", uz_la: "Satrlar va ro'yxatlar" }, desc: { ru: "Индексы, срезы, методы строк и списков, append(), len().", ky: "Индекстер, кесиндилер, тизме методдору, append(), len().", en: "Indexes, slices, string and list methods, append(), len().", uz_cy: "Индекслар, кесимлар, рўйхат методлари, append(), len().", uz_la: "Indekslar, kesimlar, ro'yxat metodlari, append(), len()." }, ans: "Python", code: 'items = ["Py", "thon"]\nprint(items[0] + items[1])', out: "Python", q: "List length function", opts: ["len()", "size()", "count()", "length()"] },
+  { id: 7, title: { ru: "Функции", ky: "Функциялар", en: "Functions", uz_cy: "Функциялар", uz_la: "Funksiyalar" }, desc: { ru: "Создание функций def, параметры, аргументы и return.", ky: "def функциялары, параметрлер, аргументтер жана return.", en: "Defining functions with def, parameters, arguments, and return.", uz_cy: "def функциялари, параметрлар, аргументлар ва return.", uz_la: "def funksiyalari, parametrlar, argumentlar va return." }, ans: "10", code: 'def double(n):\n    return n * 2\nprint(double(5))', out: "10", q: "Return value keyword", opts: ["return", "yield", "give", "send"] },
+  { id: 8, title: { ru: "Структуры данных", ky: "Маалымат түзүлүштөрү", en: "Data Structures", uz_cy: "Маълумот тузилмалари", uz_la: "Ma'lumot tuzilmalari" }, desc: { ru: "Словари dict (ключи и значения), множества set и кортежи tuple.", ky: "dict сөздүктөрү, set көптүктөрү жана tuple кортеждери.", en: "dict key-value maps, set collections, and tuple sequences.", uz_cy: "dict луғатлари, set тўпламлари ва tuple кортежлари.", uz_la: "dict lug'atlari, set to'plamlari va tuple kortejlari." }, ans: "Ош", code: 'd = {"city": "Ош"}\nprint(d["city"])', out: "Ош", q: "Key-value structure", opts: ["dict", "tuple", "set", "int"] },
+  { id: 9, title: { ru: "Файлы и ошибки", ky: "Файлдар жана каталар", en: "Files & Errors", uz_cy: "Файллар ва хатолар", uz_la: "Fayllar va xatolar" }, desc: { ru: "Обработка исключений try / except и работа с данными.", ky: "try / except каталарды иштетүү жана маалымат менен иштөө.", en: "Exception handling with try / except and working with data.", uz_cy: "try / except хатоларни қайта ишлаш ва маълумотлар.", uz_la: "try / except xatolarni qayta ishlash va ma'lumotlar." }, ans: "Без сбоя", code: 'try:\n    x = 1 / 0\nexcept ZeroDivisionError:\n    print("Без сбоя")', out: "Без сбоя", q: "Catch error block", opts: ["except", "catch", "error", "rescue"] },
+  { id: 10, title: { ru: "Продвинутый Python и проекты", ky: "Өркүндөтүлгөн Python жана долбоорлор", en: "Advanced Python & Projects", uz_cy: "Мураккаб Python ва лойиҳалар", uz_la: "Murakkab Python va loyihalar" }, desc: { ru: "Модули, ООП (классы и объекты) и сборка готовых программ.", ky: "Модулдар, ООП (класстар жана объекттер) жана даяр долбоорлор.", en: "Modules, OOP (classes and objects), and building full projects.", uz_cy: "Модуллар, ООП (синфлар ва объектлар) ва тайёр лойиҳалар.", uz_la: "Modullar, OOP (sinflar va obyektlar) va tayyor loyihalar." }, ans: "Готово", code: 'class App:\n    status = "Готово"\nprint(App.status)', out: "Готово", q: "Class keyword", opts: ["class", "struct", "object", "type"] }
+];
+
+function cTitle(c) { return (c.title && (c.title[state.lang] || c.title.ru)) || ""; }
+function cDesc(c) { return (c.desc && (c.desc[state.lang] || c.desc.ru)) || ""; }
+
+const ACHIEVEMENTS = [
+  { id: "first_lesson", title: { ru: "Первый шаг", ky: "Биринчи кадам", en: "First Step", uz_cy: "Биринчи қадам", uz_la: "Birinchi qadam" }, desc: { ru: "Завершите первый урок.", ky: "Биринчи сабакты бүтүрүңүз.", en: "Complete your first lesson.", uz_cy: "Биринчи дарсни якунланг.", uz_la: "Birinchi darsni yakunlang." } },
+  { id: "five_lessons", title: { ru: "Уверенный старт", ky: "Ишенимдүү башталыш", en: "Steady Start", uz_cy: "Ишончли старт", uz_la: "Ishonchli start" }, desc: { ru: "Пройдите 5 уроков.", ky: "5 сабактан өтүңүз.", en: "Complete 5 lessons.", uz_cy: "5 та дарсдан ўтинг.", uz_la: "5 ta darsdan o'ting." } },
+  { id: "twenty_lessons", title: { ru: "Половина пути", ky: "Жолдун жарымы", en: "Halfway There", uz_cy: "Йўлнинг ярми", uz_la: "Yo'lning yarmi" }, desc: { ru: "Пройдите 20 уроков.", ky: "20 сабактан өтүңүз.", en: "Complete 20 lessons.", uz_cy: "20 та дарсдан ўтинг.", uz_la: "20 ta darsdan o'ting." } },
+  { id: "all_lessons", title: { ru: "Мастер 100 уроков", ky: "100 сабактын чебери", en: "100 Lessons Master", uz_cy: "100 дарс устаси", uz_la: "100 dars ustasi" }, desc: { ru: "Пройдите все 100 уроков.", ky: "Бардык 100 сабакты бүтүрүңүз.", en: "Complete all 100 lessons.", uz_cy: "Барча 100 дарсни якунланг.", uz_la: "Barcha 100 darsni yakunlang." } },
+  { id: "first_exam", title: { ru: "Первый экзамен (90%+)", ky: "Биринчи экзамен (90%+)", en: "First Exam (90%+)", uz_cy: "Биринчи имтиҳон (90%+)", uz_la: "Birinchi imtihon (90%+)" }, desc: { ru: "Сдайте экзамен на 90%+.", ky: "Экзаменди 90%+ тапшырыңыз.", en: "Pass an exam with 90%+.", uz_cy: "Имтиҳонни 90%+ топширинг.", uz_la: "Imtihonni 90%+ topshiring." } },
+  { id: "five_exams", title: { ru: "Пять экзаменов сдано", ky: "Беш экзамен тапшырылды", en: "Five Exams Passed", uz_cy: "Бешта имтиҳон топширилди", uz_la: "Beshta imtihon topshirildi" }, desc: { ru: "Сдайте 5 экзаменов на 90%+.", ky: "5 экзаменди 90%+ тапшырыңыз.", en: "Pass 5 exams with 90%+.", uz_cy: "5 та имтиҳонни 90%+ топширинг.", uz_la: "5 ta imtihonni 90%+ topshiring." } },
+  { id: "all_exams", title: { ru: "Выпускник Python Academy", ky: "Python Academy бүтүрүүчүсү", en: "Python Academy Graduate", uz_cy: "Python Academy битирувчиси", uz_la: "Python Academy bitiruvchisi" }, desc: { ru: "Сдайте все 10 экзаменов.", ky: "Бардык 10 экзаменди тапшырыңыз.", en: "Pass all 10 exams.", uz_cy: "Барча 10 имтиҳонни топширинг.", uz_la: "Barcha 10 imtihonni topshiring." } },
+  { id: "xp_100", title: { ru: "Сотня опыта", ky: "100 тажрыйба XP", en: "100 XP Club", uz_cy: "100 тажриба XP", uz_la: "100 tajriba XP" }, desc: { ru: "Наберите 100 XP.", ky: "100 XP топтоңуз.", en: "Reach 100 XP.", uz_cy: "100 XP йиғинг.", uz_la: "100 XP yig'ing." } },
+  { id: "xp_500", title: { ru: "500 XP", ky: "500 XP", en: "500 XP", uz_cy: "500 XP", uz_la: "500 XP" }, desc: { ru: "Наберите 500 XP.", ky: "500 XP топтоңуз.", en: "Reach 500 XP.", uz_cy: "500 XP йиғинг.", uz_la: "500 XP yig'ing." } }
+];
+
+function getTotalDoneLessons() {
+  let sum = 0;
+  for (let i = 1; i <= 10; i++) {
+    sum += (state.completedLessons[String(i)] || []).length;
+  }
+  return sum;
+}
+
+function getPassedExamsCount() {
+  let cnt = 0;
+  for (let i = 1; i <= 10; i++) {
+    if (state.examStatus[String(i)] === "passed") cnt++;
+  }
+  return cnt;
+}
+
+function checkAchievements() {
+  const set = new Set(state.achievements);
+  const done = getTotalDoneLessons();
+  const passedExams = getPassedExamsCount();
+  if (done >= 1) set.add("first_lesson");
+  if (done >= 5) set.add("five_lessons");
+  if (done >= 20) set.add("twenty_lessons");
+  if (done >= 100) set.add("all_lessons");
+  if (passedExams >= 1) set.add("first_exam");
+  if (passedExams >= 5) set.add("five_exams");
+  if (passedExams >= 10) set.add("all_exams");
+  if (state.xp >= 100) set.add("xp_100");
+  if (state.xp >= 500) set.add("xp_500");
+  state.achievements = Array.from(set);
+}
+
+function buildLessonsForCourse(course) {
+  const list = [];
+  for (let n = 1; n <= 10; n++) {
+    const isFinal = n === 10;
+    const targetWord = isFinal ? "Старт" : course.ans;
+    const targetCode = isFinal ? 'print("Старт")' : course.code;
+    const targetOut = isFinal ? "Старт" : course.out;
+    list.push({
+      num: n,
+      title: cTitle(course) + " — #" + n,
+      theory: "<p><strong>" + escapeHtml(cTitle(course)) + " (" + n + "/10)</strong></p><p>" + escapeHtml(cDesc(course)) + "</p>",
+      examples: [
+        { code: targetCode, explain: cTitle(course), output: targetOut, outExplain: targetOut }
+      ],
+      practice: {
+        prompt: 'print("' + targetWord + '")',
+        hint: 'print("' + targetWord + '")',
+        sampleCode: 'print("' + targetWord + '")',
+        expected: targetWord.toLowerCase()
+      }
+    });
+  }
+  return list;
+}
+
+function buildExamForCourse(course) {
+  return [
+    { type: "choice", q: course.q, options: course.opts, correct: 0, explain: course.opts[0] },
+    { type: "choice", q: "print()", options: ["print()", "echo()", "show()", "write()"], correct: 0, explain: "print()" },
+    { type: "choice", q: "Comment", options: ["#", "//", "/*", "--"], correct: 0, explain: "#" },
+    { type: "choice", q: "Case-sensitive", options: ["Yes", "No", "Only ints", "Never"], correct: 0, explain: "Yes" },
+    { type: "choice", q: "Input", options: ["input()", "read()", "scan()", "ask()"], correct: 0, explain: "input()" },
+    { type: "choice", q: "Pass score", options: ["90%", "50%", "60%", "75%"], correct: 0, explain: "90%" },
+    { type: "choice", q: "Code block", options: ["Indent", "{}", ";", "[]"], correct: 0, explain: "Indent" },
+    { type: "choice", q: "Logical AND", options: ["and", "or", "not", "xor"], correct: 0, explain: "and" },
+    { type: "code", q: 'print("' + course.ans + '")', expected: course.ans.toLowerCase(), explain: 'print("' + course.ans + '")' },
+    { type: "code", q: 'print("Старт")', expected: "старт", explain: 'print("Старт")' }
+  ];
+}
+
+function evaluateStudentCodeOffline(raw, expectedText) {
+  const lines = String(raw || "")
+    .split("\n")
+    .map(function(l) { return l.trim(); })
+    .filter(function(l) { return l && l.charAt(0) !== "#"; });
+
+  if (!lines.length) return { ok: false, reason: "Empty" };
+
+  const vars = {};
+  const outputs = [];
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const eqIdx = line.indexOf("=");
+    if (eqIdx > 0 && line.charAt(eqIdx + 1) !== "=") {
+      const vName = line.slice(0, eqIdx).trim();
+      const rhs = line.slice(eqIdx + 1).trim();
+      if ((rhs.charAt(0) === '"' && rhs.charAt(rhs.length - 1) === '"') ||
+          (rhs.charAt(0) === "'" && rhs.charAt(rhs.length - 1) === "'")) {
+        vars[vName] = rhs.slice(1, -1);
+      } else {
+        vars[vName] = rhs;
+      }
+      continue;
+    }
+    const openP = line.indexOf("(");
+    const closeP = line.lastIndexOf(")");
+    if (openP > 0 && closeP > openP) {
+      const cmd = line.slice(0, openP).trim();
+      const inside = line.slice(openP + 1, closeP).trim();
+      if (cmd.toLowerCase() !== "print") return { ok: false, reason: "print()" };
+      if ((inside.charAt(0) === '"' && inside.charAt(inside.length - 1) === '"') ||
+          (inside.charAt(0) === "'" && inside.charAt(inside.length - 1) === "'")) {
+        outputs.push(inside.slice(1, -1));
+      } else if (Object.prototype.hasOwnProperty.call(vars, inside)) {
+        outputs.push(String(vars[inside]));
+      } else if (/^[0-9+\-*/().%\s<>=!]+$/.test(inside)) {
+        try {
+          const expr = inside.replace(/([^=!<>])=([^=])/g, "$1===$2").replace(/==/g, "===");
+          outputs.push(String(Function('"use strict"; return (' + expr + ');')()));
+        } catch (e) {
+          outputs.push(inside);
+        }
+      } else {
+        outputs.push(inside);
+      }
+    } else if (line.indexOf("=") === -1) {
+      return { ok: false, reason: line };
+    }
+  }
+
+  const lastOut = String(outputs[outputs.length - 1] || "").trim().toLowerCase();
+  if (lastOut === String(expectedText).toLowerCase()) {
+    return { ok: true, value: outputs[outputs.length - 1] };
+  }
+  return { ok: false, reason: expectedText + " != " + (outputs[outputs.length - 1] || "") };
+}
+
+function renderTopbar() {
+  const el = document.getElementById("topbarStats");
+  if (!el) return;
+  el.innerHTML =
+    '<span class="pill">⭐ ' + state.xp + ' XP</span>' +
+    '<span class="pill">📘 ' + t("lessonsPill") + ': ' + getTotalDoneLessons() + '/100</span>' +
+    '<span class="pill">🎓 ' + t("examsPill") + ': ' + getPassedExamsCount() + '/10</span>' +
+    '<span class="pill">' + (state.theme === "dark" ? t("dark") : t("light")) + '</span>';
+}
+
+function goHome() { renderHome(); }
+
+function renderHome() {
+  const view = document.getElementById("view");
+  if (!view) return;
+  view.innerHTML =
+    '<div class="card">' +
+      '<h2>' + escapeHtml(t("homeTitle")) + '</h2>' +
+      '<p class="muted">' + escapeHtml(t("homeSub")) + '</p>' +
+      '<div class="menu-grid">' +
+        '<button class="btn btn-green menu-btn" onclick="renderCourses()"><span>' + escapeHtml(t("playBtn")) + '</span><span>' + escapeHtml(t("coursesBadge")) + '</span></button>' +
+        '<button class="btn btn-blue menu-btn" onclick="renderIDE()"><span>' + escapeHtml(t("ideBtn")) + '</span><span>' + escapeHtml(t("ideBadge")) + '</span></button>' +
+        '<button class="btn btn-yellow menu-btn" onclick="renderDonate()"><span>' + escapeHtml(t("donateBtn")) + '</span><span>' + escapeHtml(t("donateBadge")) + '</span></button>' +
+        '<button class="btn btn-ghost menu-btn" onclick="renderSettings()"><span>' + escapeHtml(t("settingsBtn")) + '</span><span>' + escapeHtml(state.lang.toUpperCase()) + '</span></button>' +
+        '<button class="btn btn-ghost menu-btn" onclick="renderProfession()"><span>' + escapeHtml(t("profBtn")) + '</span><span>' + escapeHtml(t("profBadge")) + '</span></button>' +
+        '<button class="btn btn-red menu-btn" onclick="renderAchievements()"><span>' + escapeHtml(t("achBtn")) + '</span><span>' + state.achievements.length + '/' + ACHIEVEMENTS.length + '</span></button>' +
+      '</div>' +
+    '</div>';
+}
+
+function renderCourses() {
+  const htmlItems = COURSES.map(function(c) {
+    const unlocked = state.unlockedCourses.indexOf(c.id) !== -1;
+    const doneCount = (state.completedLessons[String(c.id)] || []).length;
+    const examPassed = state.examStatus[String(c.id)] === "passed";
+    const statusText = !unlocked
+      ? t("lockedShort")
+      : examPassed
+        ? t("passedShort") + " (" + (state.examScores[String(c.id)] || 100) + "%)"
+        : t("lessonCountShort") + ": " + doneCount + "/10";
+
+    return '<div class="course-item ' + (unlocked ? "" : "locked") + '" onclick="openCourse(' + c.id + ', ' + unlocked + ')">' +
+      '<div><strong>' + c.id + '. ' + escapeHtml(cTitle(c)) + '</strong><div class="muted" style="font-size:0.9rem;">' + escapeHtml(cDesc(c)) + '</div></div>' +
+      '<div style="font-weight:800;font-size:0.85rem;text-align:right;">' + statusText + '</div>' +
+    '</div>';
+  }).join("");
+
+  document.getElementById("view").innerHTML =
+    '<div class="card">' +
+      '<button class="btn btn-ghost" onclick="goHome()" style="margin-bottom:14px;">' + escapeHtml(t("backMenu")) + '</button>' +
+      '<h2>' + escapeHtml(t("coursesTitle")) + '</h2>' +
+      '<p class="muted">' + escapeHtml(t("coursesSub")) + '</p>' +
+      '<div id="courseMsg"></div>' +
+      '<div style="margin-top:12px;">' + htmlItems + '</div>' +
+    '</div>';
+}
+
+function openCourse(id, unlocked) {
+  if (!unlocked) {
+    document.getElementById("courseMsg").innerHTML = '<div class="feedback hint">' + escapeHtml(t("lockedMsg")) + '</div>';
+    return;
+  }
+  renderSnakeMap(id);
+}
+
+function renderSnakeMap(courseId) {
+  const course = COURSES.find(function(c) { return c.id === courseId; });
+  const lessons = buildLessonsForCourse(course);
+  const doneList = state.completedLessons[String(courseId)] || [];
+  const rows = ["left", "center", "right", "center"];
+  let nodesHtml = "";
+
+  for (let i = 1; i <= 10; i++) {
+    const pos = rows[(i - 1) % rows.length];
+    const isDone = doneList.indexOf(i) !== -1;
+    const prevDone = i === 1 || doneList.indexOf(i - 1) !== -1;
+    const colorClass = isDone ? "node-green" : (prevDone ? "node-red" : "node-gray");
+    nodesHtml += '<div class="snake-row ' + pos + '"><div class="node-wrap">' +
+      '<button class="node-btn ' + colorClass + '" onclick="startLesson(' + courseId + ', ' + i + ')">' + i + '</button>' +
+      '<div class="node-label">' + escapeHtml(lessons[i - 1].title) + '</div>' +
+    '</div></div>';
+  }
+
+  const examScore = state.examScores[String(courseId)];
+  const examSt = state.examStatus[String(courseId)];
+  const examColor = examSt === "passed" ? "node-green" : (examSt === "failed" ? "node-yellow" : "node-red");
+  nodesHtml += '<div class="snake-row center"><div class="node-wrap">' +
+    '<button class="node-btn ' + examColor + '" onclick="startExam(' + courseId + ')">★</button>' +
+    '<div class="node-label">' + escapeHtml(t("examNode")) + (examScore !== undefined ? " (" + examScore + "%)" : "") + '</div>' +
+  '</div></div>';
+
+  document.getElementById("view").innerHTML =
+    '<div class="card">' +
+      '<button class="btn btn-ghost" onclick="renderCourses()" style="margin-bottom:12px;">' + escapeHtml(t("backCourses")) + '</button>' +
+      '<h2>' + course.id + '. ' + escapeHtml(cTitle(course)) + '</h2>' +
+      '<div class="muted" style="font-size:0.9rem;">' + escapeHtml(t("mapLegend")) + '</div>' +
+      '<div class="snake-map">' + nodesHtml + '</div>' +
+    '</div>';
+}
+
+function startLesson(courseId, lessonNum) {
+  const course = COURSES.find(function(c) { return c.id === courseId; });
+  const lesson = buildLessonsForCourse(course)[lessonNum - 1];
+
+  window.switchLessonTab = function(tabName) {
+    document.querySelectorAll(".tab-btn").forEach(function(b) {
+      b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+    });
+    const bodyEl = document.getElementById("lessonBody");
+    if (tabName === "theory") {
+      bodyEl.innerHTML = '<div>' + lesson.theory + '</div><button class="btn btn-blue" onclick="switchLessonTab(\'examples\')">' + escapeHtml(t("toExamples")) + '</button>';
+    } else if (tabName === "examples") {
+      bodyEl.innerHTML = lesson.examples.map(function(ex, idx) {
+        return '<div class="example-card"><strong>#' + (idx + 1) + '</strong><pre>' + escapeHtml(ex.code) + '</pre><div class="output-box">' + escapeHtml(ex.output) + '</div></div>';
+      }).join("") + '<button class="btn btn-green" onclick="switchLessonTab(\'practice\')">' + escapeHtml(t("toPractice")) + '</button>';
+    } else {
+      bodyEl.innerHTML =
+        '<p><strong>' + escapeHtml(t("taskLabel")) + '</strong> <code>' + escapeHtml(lesson.practice.prompt) + '</code></p>' +
+        '<textarea id="practiceCode" class="code-input" rows="3"></textarea>' +
+        '<div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">' +
+          '<button class="btn btn-green" id="checkPracticeBtn">' + escapeHtml(t("checkCode")) + '</button>' +
+          '<button class="btn btn-ghost" id="fillSampleBtn">' + escapeHtml(t("fillSample")) + '</button>' +
+          '<button class="btn btn-ghost" onclick="renderSnakeMap(' + courseId + ')">' + escapeHtml(t("backMap")) + '</button>' +
+        '</div>' +
+        '<div id="practiceFeedback"></div>';
+
+      document.getElementById("fillSampleBtn").onclick = function() {
+        document.getElementById("practiceCode").value = lesson.practice.sampleCode;
+      };
+
+      document.getElementById("checkPracticeBtn").onclick = function() {
+        const val = document.getElementById("practiceCode").value;
+        const res = evaluateStudentCodeOffline(val, lesson.practice.expected);
+        const fb = document.getElementById("practiceFeedback");
+        if (!fb) return;
+        if (res.ok) {
+          markLessonDone(courseId, lesson.num);
+          fb.innerHTML = '<div class="feedback ok">' + escapeHtml(t("correctMsg")) + ' <button class="btn btn-green" onclick="renderSnakeMap(' + courseId + ')">' + escapeHtml(t("returnMap")) + '</button></div>';
+        } else {
+          fb.innerHTML = '<div class="feedback err">❌ ' + escapeHtml(res.reason) + ' (' + escapeHtml(t("hintLabel")) + ' <code>' + escapeHtml(lesson.practice.hint) + '</code>)</div>';
+        }
+      };
+    }
+  };
+
+  document.getElementById("view").innerHTML =
+    '<div class="card">' +
+      '<button class="btn btn-ghost" onclick="renderSnakeMap(' + courseId + ')" style="margin-bottom:12px;">' + escapeHtml(t("backMap")) + '</button>' +
+      '<h3>' + escapeHtml(lesson.title) + '</h3>' +
+      '<div class="tabs">' +
+        '<button class="tab-btn active" data-tab="theory" onclick="switchLessonTab(\'theory\')">' + escapeHtml(t("tabTheory")) + '</button>' +
+        '<button class="tab-btn" data-tab="examples" onclick="switchLessonTab(\'examples\')">' + escapeHtml(t("tabExamples")) + '</button>' +
+        '<button class="tab-btn" data-tab="practice" onclick="switchLessonTab(\'practice\')">' + escapeHtml(t("tabPractice")) + '</button>' +
+      '</div>' +
+      '<div id="lessonBody"></div>' +
+    '</div>';
+
+  window.switchLessonTab("theory");
+}
+
+function markLessonDone(courseId, lessonNum) {
+  const key = String(courseId);
+  const arr = state.completedLessons[key] || [];
+  const isNew = arr.indexOf(lessonNum) === -1;
+  if (isNew) arr.push(lessonNum);
+  state.completedLessons[key] = arr;
+  if (isNew) addXP(25);
+  else saveState();
+}
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+function startExam(courseId) {
+  const course = COURSES.find(function(c) { return c.id === courseId; });
+  const questions = buildExamForCourse(course).map(function(q) {
+    if (q.type !== "choice") return q;
+    const pairs = q.options.map(function(text, idx) {
+      return { text: text, isCorrect: idx === q.correct };
+    });
+    return { type: "choice", q: q.q, shuffled: shuffleArray(pairs), explain: q.explain };
+  });
+  const userChoice = {};
+
+  const qHtml = questions.map(function(q, i) {
+    if (q.type === "choice") {
+      const opts = q.shuffled.map(function(o, oi) {
+        return '<button type="button" class="option-btn" id="opt_' + i + '_' + oi + '" onclick="pickExamOption(' + i + ', ' + oi + ', ' + o.isCorrect + ')">' + escapeHtml(o.text) + '</button>';
+      }).join("");
+      return '<div class="example-card"><strong>' + escapeHtml(t("questionWord")) + ' ' + (i + 1) + '.</strong> <code>' + escapeHtml(q.q) + '</code><div style="margin-top:8px;">' + opts + '</div></div>';
+    }
+    return '<div class="example-card"><strong>' + escapeHtml(t("questionWord")) + ' ' + (i + 1) + '.</strong> <code>' + escapeHtml(q.q) + '</code><textarea class="code-input" id="code_q_' + i + '" rows="2" style="margin-top:8px;"></textarea></div>';
+  }).join("");
+
+  window.pickExamOption = function(qIndex, optIndex, isCorrect) {
+    userChoice[qIndex] = isCorrect;
+    const total = questions[qIndex].shuffled.length;
+    for (let k = 0; k < total; k++) {
+      const btn = document.getElementById("opt_" + qIndex + "_" + k);
+      if (btn) btn.classList.toggle("selected", k === optIndex);
+    }
+  };
+
+  document.getElementById("view").innerHTML =
+    '<div class="card">' +
+      '<button class="btn btn-ghost" onclick="renderSnakeMap(' + courseId + ')" style="margin-bottom:12px;">' + escapeHtml(t("backMap")) + '</button>' +
+      '<h2>' + escapeHtml(t("examTitle")) + ': ' + escapeHtml(cTitle(course)) + '</h2>' +
+      '<p class="muted">' + escapeHtml(t("examSub")) + '</p>' +
+      qHtml +
+      '<button class="btn btn-green" id="submitExamBtn" style="width:100%;">' + escapeHtml(t("finishExam")) + '</button>' +
+      '<div id="examResult"></div>' +
+    '</div>';
+
+  document.getElementById("submitExamBtn").onclick = function() {
+    let rightCount = 0;
+    const rows = questions.map(function(q, i) {
+      let ok = false;
+      if (q.type === "choice") {
+        ok = Boolean(userChoice[i]);
+      } else {
+        const rawCode = ((document.getElementById("code_q_" + i) || {}).value || "");
+        ok = evaluateStudentCodeOffline(rawCode, q.expected).ok;
+      }
+      if (ok) rightCount++;
+      return '<div class="example-card"><strong>' + escapeHtml(t("taskWord")) + ' ' + (i + 1) + ':</strong> ' + escapeHtml(ok ? t("rightWord") : t("wrongWord")) + ' — <code>' + escapeHtml(q.explain) + '</code></div>';
+    }).join("");
+
+    const percent = Math.round((rightCount / questions.length) * 100);
+    const passed = percent >= 90;
+    state.examScores[String(courseId)] = percent;
+    state.examStatus[String(courseId)] = passed ? "passed" : "failed";
+    if (passed) {
+      if (state.unlockedCourses.indexOf(courseId + 1) === -1 && courseId < 10) {
+        state.unlockedCourses.push(courseId + 1);
+      }
+      addXP(50);
+    } else {
+      saveState();
+    }
+
+    document.getElementById("examResult").innerHTML =
+      '<div class="feedback ' + (passed ? "ok" : "err") + '">' +
+        '<h3>' + escapeHtml(t("resultLabel")) + ' ' + percent + '% (' + rightCount + '/' + questions.length + ')</h3>' +
+        '<p>' + escapeHtml(passed ? t("examPassedMsg") : t("examRetryMsg")) + '</p>' +
+        rows +
+        '<button class="btn ' + (passed ? "btn-green" : "btn-yellow") + '" onclick="renderSnakeMap(' + courseId + ')">' + escapeHtml(t("returnMap")) + '</button>' +
+      '</div>';
+  };
+}
+
+let pyodideInstance = null;
+let pyodideLoadingPromise = null;
+
+function loadRealPythonEngine() {
+  if (!isOnline() && !pyodideInstance) {
+    return Promise.reject(new Error(t("ideOffline")));
+  }
+  if (pyodideInstance) return Promise.resolve(pyodideInstance);
+  if (pyodideLoadingPromise) return pyodideLoadingPromise;
+  pyodideLoadingPromise = new Promise(function(resolve, reject) {
+    const script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
+    script.onload = async function() {
+      try {
+        const py = await loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/" });
+        pyodideInstance = py;
+        resolve(py);
+      } catch (err) {
+        pyodideLoadingPromise = null;
+        reject(err);
+      }
+    };
+    script.onerror = function() {
+      pyodideLoadingPromise = null;
+      reject(new Error(t("ideOffline")));
+    };
+    document.head.appendChild(script);
+  });
+  return pyodideLoadingPromise;
+}
+
+const IDE_PRESETS = {
+  loop: 'for i in range(1, 5):\n    if i % 2 == 0:\n        print(i, "even")\n    else:\n        print(i, "odd")',
+  func: 'def area(w, h):\n    return w * h\n\nprint(area(6, 4))',
+  dict: 'd = {"city": "Ош", "year": 2026}\nprint(d["city"], d["year"])',
+  inp: 'name = input("Name: ")\nprint("Hello,", name)',
+  calc: 'def calc(a, b, op):\n    if op == "+": return a + b\n    if op == "-": return a - b\n    if op == "*": return a * b\n    return a / b if b != 0 else "err"\n\nprint("12 + 8 =", calc(12, 8, "+"))\nprint("12 * 3 =", calc(12, 3, "*"))',
+  guess: 'secret = 7\nguesses = [3, 9, 7]\nfor g in guesses:\n    if g == secret:\n        print(g, "-> WIN!")\n    elif g < secret:\n        print(g, "-> higher")\n    else:\n        print(g, "-> lower")',
+  even: 'nums = [1, 2, 3, 4, 5, 6]\neven = [x for x in nums if x % 2 == 0]\nprint("Even:", even, "Count:", len(even))'
+};
+
+function setIDEPreset(key) {
+  const ta = document.getElementById("ideInput");
+  if (ta && IDE_PRESETS[key]) ta.value = IDE_PRESETS[key];
+}
+
+function renderIDE() {
+  const onlineNotice = isOnline() ? "" : '<div class="feedback hint" style="margin-bottom:10px;">' + escapeHtml(t("ideOffline")) + '</div>';
+  document.getElementById("view").innerHTML =
+    '<div class="card">' +
+      '<button class="btn btn-ghost" onclick="goHome()" style="margin-bottom:12px;">' + escapeHtml(t("backMenu")) + '</button>' +
+      '<h2>' + escapeHtml(t("ideTitle")) + '</h2>' +
+      '<p class="muted">' + escapeHtml(t("ideSub")) + '</p>' +
+      onlineNotice +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+        '<button type="button" class="btn btn-ghost btn-sm" onclick="setIDEPreset(\'loop\')">' + escapeHtml(t("presetLoop")) + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" onclick="setIDEPreset(\'func\')">' + escapeHtml(t("presetFunc")) + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" onclick="setIDEPreset(\'dict\')">' + escapeHtml(t("presetDict")) + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" onclick="setIDEPreset(\'inp\')">' + escapeHtml(t("presetInput")) + '</button>' +
+        '<button type="button" class="btn btn-blue btn-sm" onclick="setIDEPreset(\'calc\')">' + escapeHtml(t("projCalc")) + '</button>' +
+        '<button type="button" class="btn btn-blue btn-sm" onclick="setIDEPreset(\'guess\')">' + escapeHtml(t("projGuess")) + '</button>' +
+        '<button type="button" class="btn btn-blue btn-sm" onclick="setIDEPreset(\'even\')">' + escapeHtml(t("projEven")) + '</button>' +
+      '</div>' +
+      '<textarea id="ideInput" class="code-input" rows="8" spellcheck="false">city = "Ош"\nprint("Салам,", city)\nfor i in range(1, 4):\n    print("Step:", i)</textarea>' +
+      '<div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">' +
+        '<button class="btn btn-green" id="runRealPyBtn" onclick="runRealPythonIDE()">' + escapeHtml(t("runPy")) + '</button>' +
+        '<button class="btn btn-ghost" onclick="clearRealIDE()">' + escapeHtml(t("clearBtn")) + '</button>' +
+      '</div>' +
+      '<div class="output-box" id="ideOut">' + escapeHtml(t("ideReady")) + '</div>' +
+    '</div>';
+}
+
+function clearRealIDE() {
+  const outEl = document.getElementById("ideOut");
+  outEl.classList.remove("error");
+  outEl.textContent = t("ideCleared");
+}
+
+async function runRealPythonIDE() {
+  const code = document.getElementById("ideInput").value;
+  const outEl = document.getElementById("ideOut");
+  const btn = document.getElementById("runRealPyBtn");
+  outEl.classList.remove("error");
+  btn.disabled = true;
+
+  try {
+    outEl.textContent = pyodideInstance ? t("ideRunning") : t("ideLoading");
+    const py = await loadRealPythonEngine();
+    const buffer = [];
+    py.setStdout({ batched: function(s) { buffer.push(s); } });
+    py.setStderr({ batched: function(s) { buffer.push(s); } });
+    py.globals.set("__js_input__", function(promptText) {
+      const ans = window.prompt(promptText || "input():");
+      if (ans === null) return "";
+      buffer.push((promptText || "") + ans);
+      return ans;
+    });
+    await py.runPythonAsync('import builtins\nbuiltins.input = lambda prompt="": __js_input__(str(prompt))');
+    await py.runPythonAsync(code);
+    outEl.textContent = buffer.length ? buffer.join("\n") : t("ideNoOut");
+  } catch (err) {
+    outEl.classList.add("error");
+    outEl.textContent = String(err && err.message ? err.message : err);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderDonate() {
+  const netStatus = isOnline()
+    ? '<div class="feedback ok">' + escapeHtml(t("donateOnlineInfo")) + '</div>'
+    : '<div class="feedback hint">' + escapeHtml(t("donateOfflineWarn")) + '</div>';
+
+  const amounts = ["50", "100", "250", "500"].map(function(val) {
+    return '<span class="pill" style="cursor:pointer;" onclick="selectDonateAmount(\'' + val + '\')">💛 ' + val + '</span>';
+  }).join("");
+
+  document.getElementById("view").innerHTML =
+    '<div class="card" id="donateMarker">' +
+      '<button class="btn btn-ghost" onclick="goHome()" style="margin-bottom:12px;">' + escapeHtml(t("backMenu")) + '</button>' +
+      '<h2>' + escapeHtml(t("donateTitle")) + '</h2>' +
+      '<p>' + escapeHtml(t("donateText")) + '</p>' +
+      '<p class="muted" style="font-size:0.9rem;">' + escapeHtml(DONATE_DETAILS.note) + '</p>' +
+      netStatus +
+      '<div style="margin-top:12px;"><strong>' + escapeHtml(t("donateAmountsTitle")) + '</strong> <span id="selectedDonateAmt" class="pill">100</span></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px;">' + amounts + '</div>' +
+      '<div><strong>' + escapeHtml(t("donateReqTitle")) + '</strong></div>' +
+      '<div class="qr-card">' +
+        '<div id="donateQrBox" class="qr-box" aria-label="QR">' + InlineQR.toSvg(DONATE_DETAILS.qrPayload) + '</div>' +
+        '<div class="donate-box" id="donateAccountText" style="margin:0;">' + escapeHtml(DONATE_DETAILS.qrLabel) + '</div>' +
+      '</div>' +
+      '<button type="button" class="btn btn-yellow" onclick="copyDonateDetails()">' + escapeHtml(t("copyBtn")) + '</button>' +
+      '<div id="donateCopyStatus"></div>' +
+    '</div>';
+}
+
+function selectDonateAmount(val) {
+  const el = document.getElementById("selectedDonateAmt");
+  if (el) el.textContent = val;
+}
+
+function copyDonateDetails() {
+  const amt = (document.getElementById("selectedDonateAmt") || {}).textContent || "";
+  const fullText = DONATE_DETAILS.qrLabel + (amt ? " (" + amt + ")" : "");
+  const st = document.getElementById("donateCopyStatus");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(fullText).then(function() {
+      if (st) st.innerHTML = '<div class="feedback ok">' + escapeHtml(t("copiedMsg")) + '</div>';
+    }).catch(function() {
+      if (st) st.innerHTML = '<div class="feedback hint">' + escapeHtml(fullText) + '</div>';
+    });
+  } else if (st) {
+    st.innerHTML = '<div class="feedback hint">' + escapeHtml(fullText) + '</div>';
+  }
+}
+
+const LANG_OPTIONS = [
+  { code: "ru", label: "Русский" },
+  { code: "ky", label: "Кыргызча" },
+  { code: "en", label: "English" },
+  { code: "uz_cy", label: "Ўзбекча (ЎЗБ)" },
+  { code: "uz_la", label: "Oʻzbekcha (UZ)" }
+];
+
+function renderSettings() {
+  const langButtons = LANG_OPTIONS.map(function(item) {
+    const active = state.lang === item.code;
+    return '<button type="button" class="btn btn-ghost ' + (active ? "selected-lang" : "") + '" onclick="setLang(\'' + item.code + '\')">' + escapeHtml(item.label) + '</button>';
+  }).join("");
+
+  document.getElementById("view").innerHTML =
+    '<div class="card" id="resetLangMarker">' +
+      '<button class="btn btn-ghost" onclick="goHome()" style="margin-bottom:12px;">' + escapeHtml(t("backMenu")) + '</button>' +
+      '<h2>' + escapeHtml(t("settingsTitle")) + '</h2>' +
+      '<p>' + escapeHtml(t("currentLang")) + ' <strong>' + state.lang.toUpperCase() + '</strong></p>' +
+      '<div class="lang-grid">' + langButtons + '</div>' +
+      '<p>' + escapeHtml(t("currentTheme")) + ' <strong>' + (state.theme === "dark" ? t("darkShort") : t("lightShort")) + '</strong></p>' +
+      '<button class="btn btn-blue" onclick="toggleTheme()" style="margin-bottom:14px;">' + escapeHtml(t("toggleTheme")) + '</button>' +
+      '<div class="example-card" style="margin-top:10px;">' +
+        '<strong>' + escapeHtml(t("backupTitle")) + '</strong>' +
+        '<textarea id="backupBox" class="code-input" rows="4" style="margin-top:8px;" spellcheck="false"></textarea>' +
+        '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<button type="button" class="btn btn-ghost btn-sm" onclick="exportProgressJson()">' + escapeHtml(t("exportBtn")) + '</button>' +
+          '<button type="button" class="btn btn-green btn-sm" onclick="importProgressJson()">' + escapeHtml(t("importBtn")) + '</button>' +
+        '</div>' +
+        '<div id="backupStatus"></div>' +
+      '</div>' +
+      '<button class="btn btn-red" onclick="resetAllProgress()" style="margin-top:10px;">' + escapeHtml(t("resetProgress")) + '</button>' +
+    '</div>';
+}
+
+function exportProgressJson() {
+  const box = document.getElementById("backupBox");
+  if (box) box.value = JSON.stringify(state);
+}
+
+function importProgressJson() {
+  const box = document.getElementById("backupBox");
+  const st = document.getElementById("backupStatus");
+  if (!box || !st) return;
+  try {
+    const parsed = JSON.parse(box.value);
+    if (!parsed || typeof parsed !== "object") throw new Error("bad");
+    const validLang = VALID_LANGS.indexOf(parsed.lang) !== -1 ? parsed.lang : state.lang;
+    state = {
+      ...cloneDefault(),
+      ...parsed,
+      xp: Number(parsed.xp) || 0,
+      theme: parsed.theme === "dark" ? "dark" : "light",
+      lang: validLang,
+      unlockedCourses: Array.isArray(parsed.unlockedCourses) && parsed.unlockedCourses.length ? parsed.unlockedCourses : [1],
+      completedLessons: parsed.completedLessons && typeof parsed.completedLessons === "object" ? parsed.completedLessons : {},
+      examStatus: parsed.examStatus && typeof parsed.examStatus === "object" ? parsed.examStatus : {},
+      examScores: parsed.examScores && typeof parsed.examScores === "object" ? parsed.examScores : {},
+      achievements: Array.isArray(parsed.achievements) ? parsed.achievements : []
+    };
+    saveState();
+    st.innerHTML = '<div class="feedback ok">' + escapeHtml(t("backupOk")) + '</div>';
+  } catch (e) {
+    st.innerHTML = '<div class="feedback err">' + escapeHtml(t("backupErr")) + '</div>';
+  }
+}
+
+function toggleTheme() {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  saveState();
+  renderSettings();
+}
+
+function resetAllProgress() {
+  const savedLang = state.lang;
+  state = cloneDefault();
+  state.lang = savedLang;
+  saveState();
+  renderSettings();
+}
+
+function renderProfession() {
+  document.getElementById("view").innerHTML =
+    '<div class="card">' +
+      '<button class="btn btn-ghost" onclick="goHome()" style="margin-bottom:12px;">' + escapeHtml(t("backMenu")) + '</button>' +
+      '<h2>' + escapeHtml(t("profTitle")) + '</h2>' +
+      '<div class="example-card">' + escapeHtml(t("stage1")) + '</div>' +
+      '<div class="example-card">' + escapeHtml(t("stage2")) + '</div>' +
+      '<div class="example-card">' + escapeHtml(t("stage3")) + '</div>' +
+      '<div class="example-card">' + escapeHtml(t("stage4")) + '</div>' +
+    '</div>';
+}
+
+function renderAchievements() {
+  const list = ACHIEVEMENTS.map(function(a) {
+    const unlocked = state.achievements.indexOf(a.id) !== -1;
+    const title = (a.title && (a.title[state.lang] || a.title.ru)) || "";
+    const desc = (a.desc && (a.desc[state.lang] || a.desc.ru)) || "";
+    return '<div class="badge-card ' + (unlocked ? "unlocked" : "") + '"><strong>' + (unlocked ? "🏆" : "🔒") + ' ' + escapeHtml(title) + '</strong><div class="muted">' + escapeHtml(desc) + '</div></div>';
+  }).join("");
+
+  document.getElementById("view").innerHTML =
+    '<div class="card">' +
+      '<button class="btn btn-ghost" onclick="goHome()" style="margin-bottom:12px;">' + escapeHtml(t("backMenu")) + '</button>' +
+      '<h2>' + escapeHtml(t("achTitle")) + '</h2>' +
+      '<p class="muted">' + escapeHtml(t("achOpened")) + ' ' + state.achievements.length + '/' + ACHIEVEMENTS.length + ' • XP: <strong>' + state.xp + '</strong></p>' +
+      list +
+    '</div>';
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./sw.js").catch(function() {});
+  });
+}
+
+applyTheme();
+checkAchievements();
+updateLangButtons();
+renderTopbar();
+renderHome();
+</script>
+</body>
+</html>
